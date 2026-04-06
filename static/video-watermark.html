@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>视频批量加水印</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="video-watermark">
+    <main class="shell">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">箱</span>
+          <span class="brand-copy">
+            <strong>媒体工具箱</strong>
+            <span>需求 4 / 视频批量加水印</span>
+          </span>
+        </a>
+        <a class="home-link" href="/">返回首页</a>
+      </div>
+
+      <section class="page-grid">
+        <div class="stack">
+          <section class="page-card">
+            <span class="eyebrow">需求 4</span>
+            <h1>视频批量加水印</h1>
+            <p>
+              批量给视频叠加图片水印，只加水印，不覆盖原视频。默认保留视频声音，输出到新目录，方便你直接核对结果。
+            </p>
+          </section>
+
+          <section class="form-card">
+            <h2>开始处理</h2>
+            <form id="video-watermark-form" class="stack">
+              <fieldset class="fieldset field">
+                <legend>待处理视频</legend>
+                <div class="grid-two">
+                  <label class="picker">
+                    选择多个视频
+                    <input id="video-files" type="file" accept="video/*" multiple>
+                  </label>
+                  <label class="picker">
+                    选择整个文件夹
+                    <input id="video-folder" type="file" accept="video/*" webkitdirectory directory multiple>
+                  </label>
+                </div>
+                <div id="video-files-meta" class="file-meta">还没有选择待处理视频。</div>
+              </fieldset>
+
+              <div class="field">
+                <label class="picker">
+                  选择水印图片
+                  <input id="video-watermark" type="file" accept="image/*">
+                </label>
+                <div id="video-watermark-meta" class="file-meta">还没有选择水印图片。</div>
+              </div>
+
+              <div class="grid-two">
+                <div class="field">
+                  <label for="video-position">水印位置</label>
+                  <select class="select" id="video-position">
+                    <option value="top-left">左上</option>
+                    <option value="top-center">上中</option>
+                    <option value="top-right" selected>右上</option>
+                    <option value="center-left">左中</option>
+                    <option value="center">正中</option>
+                    <option value="center-right">右中</option>
+                    <option value="bottom-left">左下</option>
+                    <option value="bottom-center">下中</option>
+                    <option value="bottom-right">右下</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="video-margin">边距 (px)</label>
+                  <input class="input" id="video-margin" type="number" min="0" value="24">
+                </div>
+              </div>
+
+              <div class="grid-two">
+                <div class="field">
+                  <label for="video-scale">水印宽度占视频宽度比例</label>
+                  <div class="slider-row">
+                    <input class="range" id="video-scale" type="range" min="1" max="40" value="14">
+                    <span id="video-scale-value" class="value-pill">14%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="video-opacity">透明度</label>
+                  <div class="slider-row">
+                    <input class="range" id="video-opacity" type="range" min="0" max="100" value="68">
+                    <span id="video-opacity-value" class="value-pill">68%</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="hint">视频任务会比图片慢得多。处理完成后，结果会输出成新文件，原视频保持不变。</p>
+
+              <div class="actions">
+                <button class="button" type="submit">开始批量给视频加水印</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="stack">
+          <aside class="guide-card">
+            <h2>处理说明</h2>
+            <ol class="guide-list">
+              <li>默认保留视频音轨；若封装不兼容，会自动改用 AAC 保留声音。</li>
+              <li>原视频不会被覆盖，所有输出都在新任务目录里。</li>
+              <li>输出为 MP4，更方便后续分发和检查。</li>
+            </ol>
+          </aside>
+
+          <section class="result-card">
+            <h2>处理结果</h2>
+            <div id="video-watermark-status" class="status pending">等待开始</div>
+            <div id="video-watermark-result"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

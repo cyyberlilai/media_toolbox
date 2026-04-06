@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片尺寸与大小批处理</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="image-resize">
+    <main class="shell">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">箱</span>
+          <span class="brand-copy">
+            <strong>媒体工具箱</strong>
+            <span>需求 2 / 图片尺寸与大小批处理</span>
+          </span>
+        </a>
+        <a class="home-link" href="/">返回首页</a>
+      </div>
+
+      <section class="page-grid">
+        <div class="stack">
+          <section class="page-card">
+            <span class="eyebrow">需求 2</span>
+            <h1>图片尺寸与大小批处理</h1>
+            <p>
+              这个页面不加水印，只处理图片尺寸和文件大小。工具会自动识别比例：
+              <strong>1:1 输出 800x800 JPG</strong>，<strong>16:9 输出 1920x1080 JPG</strong>，
+              并尽量用最高可行画质压到 <strong>400KB</strong> 以内。
+            </p>
+          </section>
+
+          <section class="form-card">
+            <h2>开始处理</h2>
+            <form id="image-resize-form" class="stack">
+              <fieldset class="fieldset field">
+                <legend>待处理图片</legend>
+                <div class="grid-two">
+                  <label class="picker">
+                    选择多张图片
+                    <input id="resize-images" type="file" accept="image/*" multiple>
+                  </label>
+                  <label class="picker">
+                    选择整个文件夹
+                    <input id="resize-image-folder" type="file" accept="image/*" webkitdirectory directory multiple>
+                  </label>
+                </div>
+                <div id="resize-images-meta" class="file-meta">还没有选择待处理图片。</div>
+              </fieldset>
+
+              <div class="guide-card" style="padding:18px;">
+                <h2>处理规则</h2>
+                <ol class="guide-list">
+                  <li>1:1 图片处理成 800x800 JPG，目标大小不超过 400KB。</li>
+                  <li>16:9 图片处理成 1920x1080 JPG，目标大小不超过 400KB。</li>
+                  <li>其他比例不会乱改，会直接跳过并写进日志。</li>
+                </ol>
+              </div>
+
+              <div class="actions">
+                <button class="button" type="submit">开始批量处理图片</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="stack">
+          <aside class="guide-card">
+            <h2>画质说明</h2>
+            <p>
+              为了尽量保持清晰，这个功能不会先粗暴压画质，而是先高质量缩放，再用尽可能高的 JPG 质量去满足 400KB 限制。
+            </p>
+          </aside>
+
+          <section class="result-card">
+            <h2>处理结果</h2>
+            <div id="image-resize-status" class="status pending">等待开始</div>
+            <div id="image-resize-result"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

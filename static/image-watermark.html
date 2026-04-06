@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>图片批量加水印</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body data-page="image-watermark">
+    <main class="shell">
+      <div class="topbar">
+        <a class="brand" href="/">
+          <span class="brand-mark">箱</span>
+          <span class="brand-copy">
+            <strong>媒体工具箱</strong>
+            <span>需求 1 / 图片批量加水印</span>
+          </span>
+        </a>
+        <a class="home-link" href="/">返回首页</a>
+      </div>
+
+      <section class="page-grid">
+        <div class="stack">
+          <section class="page-card">
+            <span class="eyebrow">需求 1</span>
+            <h1>图片批量加水印</h1>
+            <p>
+              适合整批图片统一叠加图片水印。支持右上、右中、右下等 9 宫格位置，也支持调节透明度、边距和水印宽度比例。
+            </p>
+          </section>
+
+          <section class="form-card">
+            <h2>开始处理</h2>
+            <form id="image-watermark-form" class="stack">
+              <fieldset class="fieldset field">
+                <legend>待处理图片</legend>
+                <div class="grid-two">
+                  <label class="picker">
+                    选择多张图片
+                    <input id="wm-images" type="file" accept="image/*" multiple>
+                  </label>
+                  <label class="picker">
+                    选择整个文件夹
+                    <input id="wm-image-folder" type="file" accept="image/*" webkitdirectory directory multiple>
+                  </label>
+                </div>
+                <div id="wm-images-meta" class="file-meta">还没有选择待处理图片。</div>
+              </fieldset>
+
+              <div class="field">
+                <label class="picker">
+                  选择水印图片
+                  <input id="wm-watermark" type="file" accept="image/*">
+                </label>
+                <div id="wm-watermark-meta" class="file-meta">还没有选择水印图片。</div>
+              </div>
+
+              <div class="grid-two">
+                <div class="field">
+                  <label for="wm-position">水印位置</label>
+                  <select class="select" id="wm-position">
+                    <option value="top-left">左上</option>
+                    <option value="top-center">上中</option>
+                    <option value="top-right">右上</option>
+                    <option value="center-left">左中</option>
+                    <option value="center">正中</option>
+                    <option value="center-right">右中</option>
+                    <option value="bottom-left">左下</option>
+                    <option value="bottom-center">下中</option>
+                    <option value="bottom-right" selected>右下</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="wm-margin">边距 (px)</label>
+                  <input class="input" id="wm-margin" type="number" min="0" value="24">
+                </div>
+              </div>
+
+              <div class="grid-two">
+                <div class="field">
+                  <label for="wm-scale">水印宽度占原图比例</label>
+                  <div class="slider-row">
+                    <input class="range" id="wm-scale" type="range" min="1" max="100" value="20">
+                    <span id="wm-scale-value" class="value-pill">20%</span>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="wm-opacity">透明度</label>
+                  <div class="slider-row">
+                    <input class="range" id="wm-opacity" type="range" min="0" max="100" value="60">
+                    <span id="wm-opacity-value" class="value-pill">60%</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="hint">输出会自动进入工具箱 `outputs` 目录下的新任务文件夹，不会覆盖原图。</p>
+
+              <div class="actions">
+                <button class="button" type="submit">开始批量加水印</button>
+              </div>
+            </form>
+          </section>
+        </div>
+
+        <div class="stack">
+          <aside class="guide-card">
+            <h2>使用说明</h2>
+            <ol class="guide-list">
+              <li>先选择图片，再选择一张 PNG 或 JPG 水印图。</li>
+              <li>位置支持 9 个方向，比如右上、右中、右下。</li>
+              <li>比例按原图宽度计算，适合统一批量出图。</li>
+            </ol>
+          </aside>
+
+          <section class="result-card">
+            <h2>处理结果</h2>
+            <div id="image-watermark-status" class="status pending">等待开始</div>
+            <div id="image-watermark-result"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
